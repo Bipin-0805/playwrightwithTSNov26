@@ -69,5 +69,41 @@ function stringexamples2(){
     // search any substring - returns first occurance of substring
     console.log(s1.indexOf("JS"))
     console.log(s1.lastIndexOf("JS"))
+
+    // slice function - returns substring from start index to end index
+    console.log(s1.slice(0,10))
+    console.log(s1.slice(1,5))
+    console.log(s1.slice(10))
+    console.log(s1.slice(-10))
+
+    // substring function - returns substring from start index to end index
+    console.log(s1.substring(0,10))
+    console.log(s1.substring(1,5))
+    console.log(s1.substring(10))
+    console.log(s1.substring(-10)) // returns from 0 index
+
+    // split function - returns array of substrings
+    let s2 = "I love JS. USing JS is so easy"
+     let s3= s2.split(".")
+     console.log(s3)
+     // abc@test.com
+      s2 = "abc@gmail.com"
+    let s4=  s2.split("@")
+    console.log(s4[0])
+    console.log(s2.substring(0,s2.indexOf("@")))
+    console.log(s2.charAt(0))
+
+    console.log(s2.repeat(2))
+} 
+
+function stringiterate(){
+    let s1 = "I love JS. USing JS is so easy"
+    for(let i=0;i<s1.length;i++){
+        console.log(s1[i])
+    }
+
+for(let c of s1){
+    console.log(c)
+}
 }
 stringexamples2()

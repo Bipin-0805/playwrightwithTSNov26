@@ -33,4 +33,24 @@ function secondmax(){
 }
  console.log(`Second max num is ${secondMax}`)
 }
-secondmax()
+
+// Reverse the String 
+// reverse only words in a string - I love JS => JS love I
+// convert the String into title case  i love js => I Love Js
+// remove duplaicate charatcer from the string
+
+function reverseString(){
+    let str = "I love JS"
+    let revstr = ""
+    for(let i=str.length-1; i>=0; i--){
+        revstr += str[i]
+    }
+    console.log(revstr)
+}
+
+function reserceStringusingspreadoperator(){
+    let str = "I love JS"
+    let revstr = [...str].reverse().join("")
+    console.log(revstr)
+}
+reserceStringusingspreadoperator()
