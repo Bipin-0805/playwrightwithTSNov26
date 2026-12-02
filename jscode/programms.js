@@ -54,3 +54,5 @@ function reserceStringusingspreadoperator(){
     console.log(revstr)
 }
 reserceStringusingspreadoperator()
+
+// functions programms
