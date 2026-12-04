@@ -29,3 +29,5 @@ console.log(emp1 instanceof Employee); // Output: true
 console.log(emp2 instanceof Employee); // Output: true
 
 console.log(typeof emp1); // Output: object
+
+
