@@ -53,7 +53,7 @@ class Toyota extends Vehicle{
 const myCar = new Toyota("Camry", 2022, "Petrol", "Red");
 myCar.startEngine();
 myCar.noOfCylinder=4;
-myCar.noOfGears=6
+myCar.noOfGears=-2
 myCar.stopEngine()
 myCar.carInfo()
 

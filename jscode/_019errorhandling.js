@@ -17,6 +17,8 @@ function errorHandling1(){
      console.log(num.toUpperCase())
     }catch(error){
       console.error(error.message)
+    }finally{
+        console.log("closing connection for cleanup")
     }
     console.log("ends programming")
 }
