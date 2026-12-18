@@ -21,5 +21,22 @@ export default defineConfig({
     headless:false,
     browserName:'chromium',
     trace: 'on-first-retry',
-  }
+  },
+
+  projects:[
+    {
+      name:'chrome',
+      use:{
+        browserName:'chromium',
+        channel:'chrome'
+      }
+    },
+    {
+          name:'firefox',
+          use:{
+            browserName:'firefox'
+          }
+
+    }
+  ]
 });
