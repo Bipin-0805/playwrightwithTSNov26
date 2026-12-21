@@ -92,3 +92,44 @@ test("send data to the input field",async({page})=>{
    await page.waitForTimeout(2000)
 })
 
+  test("sauce demo login",async({page})=>{
+  await page.goto("https://www.saucedemo.com/")
+  //send  text input  - bydefault locator function accepts the css selector
+  // for id use # and for classname use .
+   const textinput = await page.locator("#user-name")
+   await textinput.fill("standard_user")
+   const password = await page.locator("input[name='password']")
+   await password.fill("secret_sauce")
+   await page.waitForTimeout(2000)
+})
+  test("sauce demo login using first and last ",async({page})=>{
+  await page.goto("https://www.saucedemo.com/")
+  //send  text input  - bydefault locator function accepts the css selector
+  // for id use # and for classname use .
+   const textinput = await page.locator("//input[@class='input_error form_input']").first()
+   await textinput.fill("standard_user")
+   const password = await page.locator("//input[@class='input_error form_input']").last()
+   await password.fill("secret_sauce")
+   await page.waitForTimeout(2000)
+})
+
+  test("sauce demo login using nth  ",async({page})=>{
+  await page.goto("https://www.saucedemo.com/")
+   const textinput = await page.locator("//input[@class='input_error form_input']").nth(1)
+   await textinput.fill("standard_user")
+   const password = await page.locator("//input[@class='input_error form_input']").nth(2)
+   await password.fill("secret_sauce")
+   await page.waitForTimeout(2000)
+})
+
+  test("check element is disabled, editable, selected, visible ",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/web-form.html")
+   // check if image is visible
+   const image = await page.locator("img-fluid")
+   const isvisible = await image.isVisible()
+   console.log(`is image visible: ${isvisible}`)
+   const isdisabled= await page.locator("//input[@name='my-disabled']").isDisabled()
+   console.log(`Is the field disabled: ${isdisabled}`)
+   await page.waitForTimeout(2000)
+})
+
