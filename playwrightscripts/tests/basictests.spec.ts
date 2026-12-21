@@ -85,7 +85,7 @@ test("send data to the input field",async({page})=>{
   await page.goto("https://bonigarcia.dev/selenium-webdriver-java/web-form.html")
   //send  text input  - bydefault locator function accepts the css selector
   // for id use # and for classname use .
-   const textinput = await page.locator("my-text-id")
+   const textinput = await page.locator("#my-text-id")
   // const textinput = await page.locator("input[name='my-text']")
   // const textinput = await page.locator("//input[@name='my-text']")
    await textinput.fill("test data for dummy")
