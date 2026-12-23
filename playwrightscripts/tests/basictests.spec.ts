@@ -125,11 +125,111 @@ test("send data to the input field",async({page})=>{
   test("check element is disabled, editable, selected, visible ",async({page})=>{
   await page.goto("https://bonigarcia.dev/selenium-webdriver-java/web-form.html")
    // check if image is visible
-   const image = await page.locator("img-fluid")
+   const image = await page.locator(".img-fluid")
    const isvisible = await image.isVisible()
    console.log(`is image visible: ${isvisible}`)
    const isdisabled= await page.locator("//input[@name='my-disabled']").isDisabled()
    console.log(`Is the field disabled: ${isdisabled}`)
+   const ischecked= await page.locator("#my-check-1").isChecked()
+   console.log(`Is checkbox selected: ${ischecked}`)
    await page.waitForTimeout(2000)
 })
 
+ test("select all checkboxes",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/web-form.html")
+  const checkboxes= await page.locator("input[name='my-check']").all()
+  for(const checkbox of checkboxes){
+     if(! await checkbox.isChecked()){
+       await checkbox.check()
+     }
+  }
+  await page.waitForTimeout(2000)
+ })
+ test("handle drop down ",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/web-form.html")
+  const dropdown = await page.locator("//select[@name='my-select']")
+  await dropdown.selectOption({label:'Two'})
+  await page.waitForTimeout(2000)
+  await dropdown.selectOption({value: '3'})
+  await page.waitForTimeout(2000)
+  await dropdown.selectOption({index:0})
+  await page.waitForTimeout(2000)
+  // all options in the dropdown
+  let dropdown1 = await page.locator("//select[@name='my-select']").allTextContents()
+  console.log(`all available option in the dropdown: ${dropdown1}`)
+  let dropdown2 = await page.locator("//select[@name='my-select']");
+  console.log(`selected value in the dropdown: ${await dropdown2.inputValue()}`)
+   await page.waitForTimeout(2000)
+
+  // multi select dropdown
+// await page.goto("https://www.htmlelements.com/demos/dropdownlist/multiple-selection/index.htm")
+// await dropdown.selectOption(["value1","value2"])
+
+ })
+
+ test("select drop down value using up and down arrow ",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/web-form.html")
+  const dropdown = await page.locator("//select[@name='my-select']")
+  await dropdown.click()
+  await dropdown.press("ArrowDown")
+  await page.waitForTimeout(1000)
+  await dropdown.press("ArrowDown")
+  await page.waitForTimeout(1000)
+  await dropdown.press("Enter")
+  await page.waitForTimeout(2000)
+ })
+ test("select datalist value using up and down arrow ",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/web-form.html")
+  const datalist = await page.locator("//input[@name='my-datalist']")
+  await datalist.click()
+  await datalist.fill("a")
+  await page.waitForTimeout(2000)
+  await datalist.press("ArrowDown")
+  await page.waitForTimeout(1000)
+  await datalist.press("ArrowDown")
+  await page.waitForTimeout(1000)
+  await datalist.press("Enter")
+  await page.waitForTimeout(2000)
+  // type data sequentially
+  await page.goBack()
+  await datalist.clear()
+  await datalist.pressSequentially("chicago")
+  await page.waitForTimeout(2000)
+ 
+ })
+ test("Perform left click, rightclick and doubleclick ",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/dropdown-menu.html")
+  // left click 
+  const leftClickBtn = await page.locator("#my-dropdown-1")
+  await leftClickBtn.click({button:'left'})
+  await page.waitForTimeout(2000)
+  const rightclickBtn = await page.locator("#my-dropdown-2")
+  await rightclickBtn.click({button:'right'})
+  await page.waitForTimeout(2000)
+  const doubleclick = await page.locator("#my-dropdown-3")
+  await doubleclick.dblclick()
+  await page.waitForTimeout(2000)
+  const menu = await page.locator("//ul[@id='context-menu-3']//a[contains(text(),'Action')]")
+  await menu.hover()
+  await page.waitForTimeout(1000)
+  await menu.press("ArrowDown")
+  await menu.press("ArrowDown")
+  await page.waitForTimeout(1000)
+  await menu.press("Enter")
+  await page.waitForTimeout(2000)
+
+ 
+ })
+
+ test("launch  page and maximize the window ", async({browser})=>{
+     browser =    await chromium.launch({
+        headless:false,
+        args:['--start-maximized']
+       })
+    const context=  await browser.newContext({viewport:null})
+    const page =    await context.newPage()
+    await page.goto("https://bonigarcia.dev/selenium-webdriver-java/dropdown-menu.html")
+    await page.waitForTimeout(2000)
+   
+
+})
