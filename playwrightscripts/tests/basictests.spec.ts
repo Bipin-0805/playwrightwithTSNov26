@@ -217,7 +217,6 @@ test("send data to the input field",async({page})=>{
   await page.waitForTimeout(1000)
   await menu.press("Enter")
   await page.waitForTimeout(2000)
-
  
  })
 
@@ -231,5 +230,72 @@ test("send data to the input field",async({page})=>{
     await page.goto("https://bonigarcia.dev/selenium-webdriver-java/dropdown-menu.html")
     await page.waitForTimeout(2000)
    
+})
+
+ test("Scroll till a elements comes in view",async({page})=>{
+  await page.goto("https://demowebshop.tricentis.com/")
+  const giftcardImg= await page.locator("//a[@href='/25-virtual-gift-card']").first()
+  await giftcardImg.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(1000)
+  console.log(`is image in view: ${await giftcardImg.isVisible()}`)
+  await page.waitForTimeout(2000)
+
+
+ })
+ test("Scroll till end of the page",async({page})=>{
+  await page.goto("https://demowebshop.tricentis.com/")
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight))
+  await page.waitForTimeout(2000)
+
+ })
+ test("Scroll to a infinite page",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/infinite-scroll.html")
+  let previousHeight=0
+  let currentHeight=  await page.evaluate(()=>document.body.scrollHeight)
+  let maxScrolltime = 5
+  let scrollcount=0
+  
+  while( previousHeight < currentHeight && scrollcount<maxScrolltime){
+    previousHeight = currentHeight
+    await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight))
+    await page.waitForTimeout(2000)
+    currentHeight = await page.evaluate(()=>document.body.scrollHeight)
+    scrollcount++
+  }
+  await page.waitForTimeout(2000)
+
+ })
+
+ test("Scroll using mouse wheel",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/infinite-scroll.html")
+  await page.mouse.wheel(0,5000)
+  await page.waitForTimeout(2000)
+
+  // let str1= `Dictumst magna est molestie class nullam orci hendrerit, scelerisque quam eu ut in urna a pellentesque, neque sociis nisi facilisi rutrum auctor. Penatibus venenatis mattis mus habitant justo congue ut, ultrices leo aptent gravida semper etiam, nascetur condimentum ridiculus felis euismod dictumst. Senectus ornare luctus penatibus feugiat mollis facilisi aenean lobortis ac integer, mauris parturient netus malesuada ultrices sociis lectus condimentum iaculis, nunc venenatis ligula felis cum sollicitudin per etiam turpis.`
+  // let str2 = `ultrices leo aptent gravida semper etiam`  
+  // console.log(str1.includes(str2))
+})
+ test("Fetching text from an element",async({page})=>{
+  await page.goto("https://demowebshop.tricentis.com/")
+  let expectedText = 'Register'
+  let actualTextdata = await page.locator(".ico-register")
+  let actualdata= await actualTextdata.textContent()
+  console.log(actualdata)
+ // console.log(actualdata.includes(expectedText))
+  await expect(actualdata).toContain(expectedText)
+})
+ test("Handle alert",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/dialog-boxes.html")
+  const launchAlert = await page.locator("#my-alert")
+  await page.on("dialog",async dialog=>{
+    const text= await dialog.message()
+    console.log(`Alert text is ${text}`)
+    await dialog.accept()
+  })
+await launchAlert.click()
+await page.waitForTimeout(2000)
+
 
 })
+
+ 
