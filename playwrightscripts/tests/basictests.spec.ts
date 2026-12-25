@@ -254,7 +254,6 @@ test("send data to the input field",async({page})=>{
   let currentHeight=  await page.evaluate(()=>document.body.scrollHeight)
   let maxScrolltime = 5
   let scrollcount=0
-  
   while( previousHeight < currentHeight && scrollcount<maxScrolltime){
     previousHeight = currentHeight
     await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight))
@@ -294,8 +293,62 @@ test("send data to the input field",async({page})=>{
   })
 await launchAlert.click()
 await page.waitForTimeout(2000)
+})
 
+test("Handle confirm alert",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/dialog-boxes.html")
+  const launchAlert = await page.locator("#my-confirm")
+  await page.on("dialog",async dialog=>{
+    const text= await dialog.message()
+    console.log(`Alert text is ${text}`)
+   // await dialog.accept()
+   await dialog.dismiss()
+  })
+await launchAlert.click()
+const text=  await page.locator("#confirm-text")
+const confirmtext = await text.textContent();
+console.log(`User chosen value: ${confirmtext}`)
+await page.waitForTimeout(2000)
+})
 
+test("Handle Prompt  alert",async({page})=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/dialog-boxes.html")
+  const launchAlert = await page.locator("#my-prompt")
+  await page.on("dialog",async dialog=>{
+    const text= await dialog.message()
+    console.log(`Alert text is ${text}`)
+    await dialog.accept("I am sending dummy data")
+   //await dialog.dismiss()
+  })
+await launchAlert.click()
+const text=  await page.locator("#prompt-text")
+const prompttext = await text.textContent();
+console.log(`User chosen value: ${prompttext}`)
+await page.waitForTimeout(2000)
+})
+
+test("Handle Frames",async({page})=>{
+  await page.goto("https://jqueryui.com/droppable/")
+   const frame = await page.frameLocator(".demo-frame")
+  //const drag = await page.locator("#draggable")
+  const drag = await frame.locator("#draggable")
+  const isVisible = await drag.isVisible()
+  console.log(`Is element visisble: ${isVisible}`)
+await page.waitForTimeout(2000)
+})
+
+test("Handle nested Frames",async({page})=>{
+  await page.goto("https://demoqa.com/nestedframes")
+   const parentframe = await page.frameLocator("#frame1")
+   const parenttext=  await parentframe.locator("//body").textContent()
+  console.log(`Parent frame text is : ${parenttext}`)
+  const childframe = await parentframe.frameLocator("//iframe[contains(@srcdoc,'Child Iframe')]")
+  const childtext =  await childframe.locator("//p[normalize-space()='Child Iframe']").textContent()
+    console.log(`Child frame text is : ${childtext}`)
+    // main page text
+   const mainPagetext= await page.locator("//h1[normalize-space()='Nested Frames']").textContent()
+   console.log(`Main Page text is : ${mainPagetext}`)
+   await page.waitForTimeout(2000)
 })
 
  
