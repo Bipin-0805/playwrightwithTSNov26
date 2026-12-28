@@ -351,4 +351,44 @@ test("Handle nested Frames",async({page})=>{
    await page.waitForTimeout(2000)
 })
 
+test("Handle Drag  and drop",async({page})=>{
+  await page.goto("https://jqueryui.com/droppable/")
+  const frame=  await page.frameLocator(".demo-frame")
+  const dragg =  await frame.locator("#draggable")
+  const drop =  await frame.locator("#droppable")
+   await dragg.hover()
+   await page.mouse.down()
+   await drop.hover()
+   await page.mouse.up()
+   await page.waitForTimeout(2000)
+})
+
+test("Handle Slider ",async({page})=>{
+  await page.goto("https://jqueryui.com/slider/")
+  const frame=  await page.frameLocator(".demo-frame")
+  const slider =  await frame.locator("#slider")
+  const handle =  await slider.locator(".ui-slider-handle")
+  const targetValue = 10;
+  for(let step=1; step<=targetValue; step++){
+     await handle.press("ArrowRight")  
+      await page.waitForTimeout(500)
+  }
+   await page.waitForTimeout(2000)
+})
+
+test("Handle Autocomplete ",async({page})=>{
+  await page.goto("https://jqueryui.com/autocomplete/")
+  const frame=  await page.frameLocator(".demo-frame")
+  const autocomplete=  await frame.locator("#tags")
+  await autocomplete.fill("t")
+  //const suggestions = await autocomplete.locator(".ui-autocomplete-input")
+ // await suggestions.getByText('JavaScript').click()
+  await autocomplete.press('ArrowDown')
+  await autocomplete.press('ArrowDown')
+  await autocomplete.press('ArrowDown')
+  await autocomplete.press('ArrowDown')
+  await autocomplete.press('Enter')
+  await page.waitForTimeout(2000)
+})
+
  
