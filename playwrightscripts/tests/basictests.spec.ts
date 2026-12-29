@@ -1,4 +1,8 @@
 import { test, expect, chromium, firefox } from '@playwright/test';
+import {path} from 'node:path'
+import {stat} from 'node:fs/promises'
+
+
 
 test("launch  firefox browsers", async()=>{
   const browser =   await firefox.launch();
@@ -380,15 +384,75 @@ test("Handle Autocomplete ",async({page})=>{
   await page.goto("https://jqueryui.com/autocomplete/")
   const frame=  await page.frameLocator(".demo-frame")
   const autocomplete=  await frame.locator("#tags")
-  await autocomplete.fill("t")
-  //const suggestions = await autocomplete.locator(".ui-autocomplete-input")
- // await suggestions.getByText('JavaScript').click()
-  await autocomplete.press('ArrowDown')
-  await autocomplete.press('ArrowDown')
-  await autocomplete.press('ArrowDown')
-  await autocomplete.press('ArrowDown')
-  await autocomplete.press('Enter')
+  await autocomplete.fill("java")
+  const suggestions = frame.locator(".ui-autocomplete")
+  await suggestions.getByText("JavaScript", {exact: true}).click()
+  // await autocomplete.press('ArrowDown')
+  // await autocomplete.press('ArrowDown')
+  // await autocomplete.press('ArrowDown')
+  // await autocomplete.press('ArrowDown')
+  // await autocomplete.press('Enter')
   await page.waitForTimeout(2000)
 })
+
+test("Handle Drag  and drop using drag",async({page})=>{
+  await page.goto("https://jqueryui.com/droppable/")
+  const frame=  await page.frameLocator(".demo-frame")
+  const dragg =  await frame.locator("#draggable")
+  const drop =  await frame.locator("#droppable")
+  await dragg.dragTo(drop)
+  await page.waitForTimeout(2000)
+})
+
+// need to check how to drop to the random location
+test("Handle Drag  and drop to random",async({page})=>{
+  await page.goto("https://jqueryui.com/droppable/")
+  const frame=  await page.frameLocator(".demo-frame")
+  const dragg =  await frame.locator("#draggable")
+  const drop =  await frame.locator("#droppable")
+  await page.waitForTimeout(2000)
+})
+test(" Capture Screenshot ",async({page})=>{
+  await page.goto("https://todomvc.com/examples/react/dist/")
+  const todo= await page.getByTestId("text-input")
+  //capture full page screnshot
+  await page.screenshot({path:'screenshots/to-do-page.png', fullPage:true})
+  //capture an element screenshot
+  await todo.screenshot({path: 'screenshots/to-do.png'})
+  await page.waitForTimeout(2000)
+})
+
+test(" get current working directory",async({page}, testInfo)=>{
+  await page.goto("https://todomvc.com/examples/react/dist/")
+   const testfolder = path.dirname(testInfo.file)
+   console.log(testfolder)
+
+  // console.log(ProcessingInstruction.cwd())
+  await page.waitForTimeout(2000)
+})
+
+test("upload file, multiple files",async({page}, testInfo)=>{
+  await page.goto("https://bonigarcia.dev/selenium-webdriver-java/web-form.html")
+  const inputfiles= await page.locator("//input[@name='my-file']")
+  await inputfiles.setInputFiles('screenshots/to-do-page.png')
+  await page.waitForTimeout(5000)
+})
+test("File Downlooad",async({page}, testInfo)=>{
+  await page.goto("https://www.selenium.dev/selenium/web/downloads/download.html")
+  const downloadPromise=  page.waitForEvent('download')
+ // await page.locator("#file-1").click()
+  await page.getByRole('link',{name: 'File 1',exact:true}).click()
+  const download = await downloadPromise;
+  const filepath=  testInfo.outputPath('file_1.txt')
+  await download.saveAs(filepath);
+  expect((await stat(filepath)).size).toBeGreaterThan(0)
+  console.log(`Downloaded at path: ${filepath}`)
+  await page.waitForTimeout(5000)
+})
+
+
+
+
+
 
  
